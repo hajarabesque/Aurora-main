@@ -1149,6 +1149,7 @@ img {
 .journal-primary:focus-visible,
 .journal-secondary:focus-visible,
 .journal-id:focus-visible,
+.journal-delete:focus-visible,
 .journal-close:focus-visible {
     outline: 3px solid var(--ligne-cyan);
     outline-offset: 2px;
@@ -1226,6 +1227,23 @@ img {
 
 .journal-id:hover {
     text-decoration: underline;
+}
+
+.journal-delete {
+    min-height: 34px;
+    padding: 0.3rem 0.65rem;
+    border: 1px solid rgba(255, 143, 157, 0.7);
+    border-radius: 7px;
+    background: rgba(220, 65, 92, 0.14);
+    color: #FFB2BC;
+    font: inherit;
+    font-size: 0.8rem;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.journal-delete:hover {
+    background: rgba(220, 65, 92, 0.3);
 }
 
 .journal-badge {

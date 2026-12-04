@@ -28,6 +28,7 @@
     const dialogActions = document.getElementById("dialog-actions");
     const message = document.getElementById("journal-message");
     let incidents = [initialIncident];
+    let removedIncidentIds = new Set();
     let activeIncidentId = null;
     let journalUpdated = new Date();
 
@@ -37,6 +38,11 @@
             if (!stored) return;
             const saved = JSON.parse(stored);
             if (!Array.isArray(saved.incidents)) throw new Error("Format de journal invalide.");
+            if (saved.deletedIds !== undefined
+                && (!Array.isArray(saved.deletedIds) || !saved.deletedIds.every(id => typeof id === "string"))) {
+                throw new Error("La liste des suppressions enregistrées est invalide.");
+            }
+            removedIncidentIds = new Set(saved.deletedIds || []);
             if (!saved.incidents.every(incident => incident && typeof incident === "object")) {
                 throw new Error("Une entrée du journal est invalide.");
             }
@@ -51,7 +57,9 @@
                 throw new Error("Une entrée enregistrée contient des informations invalides.");
             }
             incidents = [
-                savedIncident ? { ...initialIncident, ...savedIncident } : initialIncident,
+                ...(removedIncidentIds.has(initialIncident.id)
+                    ? []
+                    : [savedIncident ? { ...initialIncident, ...savedIncident } : initialIncident]),
                 ...additionalIncidents
             ];
             if (saved.updatedAt) {
@@ -84,7 +92,11 @@
     function saveIncidents(nextIncidents) {
         const updatedAt = new Date();
         try {
-            localStorage.setItem(storageKey, JSON.stringify({ incidents: nextIncidents, updatedAt: updatedAt.toISOString() }));
+            localStorage.setItem(storageKey, JSON.stringify({
+                incidents: nextIncidents,
+                deletedIds: [...removedIncidentIds],
+                updatedAt: updatedAt.toISOString()
+            }));
         } catch (error) {
             message.textContent = `La mise à jour n'a pas pu être enregistrée : ${error.message}`;
             return false;
@@ -126,14 +138,17 @@
                 <td data-label="Gravité"><span class="journal-badge severity-${incident.severity.toLocaleLowerCase("fr")}">${escapeHtml(incident.severity)}</span></td>
                 <td data-label="Statut"><span class="journal-badge status-${incident.status === "Résolu" ? "resolved" : "ongoing"}">${escapeHtml(incident.status)}</span></td>
                 <td data-label="Résolution">${escapeHtml(incident.resolution)}</td>
+                <td data-label="Action"><button class="journal-delete" type="button" data-delete-incident="${escapeHtml(incident.id)}" aria-label="Supprimer l'incident ${escapeHtml(incident.id)}">Supprimer</button></td>
             </tr>`).join("");
         document.getElementById("empty-results").hidden = filtered.length !== 0;
         document.getElementById("mission-count").textContent = `${incidents.length} incident${incidents.length > 1 ? "s" : ""} suivi${incidents.length > 1 ? "s" : ""}`;
         const activeCount = incidents.filter(incident => incident.status === "En cours").length;
         const resolvedCount = incidents.length - activeCount;
-        document.getElementById("mission-status").textContent = activeCount
-            ? `Suivi technique en cours · ${activeCount} incident${activeCount > 1 ? "s" : ""} à suivre${resolvedCount ? ` · ${resolvedCount} résolu${resolvedCount > 1 ? "s" : ""}` : ""}`
-            : "Tous les incidents enregistrés sont résolus";
+        document.getElementById("mission-status").textContent = incidents.length === 0
+            ? "Aucun incident enregistré"
+            : activeCount
+                ? `Suivi technique en cours · ${activeCount} incident${activeCount > 1 ? "s" : ""} à suivre${resolvedCount ? ` · ${resolvedCount} résolu${resolvedCount > 1 ? "s" : ""}` : ""}`
+                : "Tous les incidents enregistrés sont résolus";
         document.getElementById("journal-updated").dateTime = journalUpdated.toISOString();
         document.getElementById("journal-updated").textContent = new Intl.DateTimeFormat("fr-FR", {
             dateStyle: "long",
@@ -212,6 +227,25 @@
     rows.addEventListener("click", event => {
         const button = event.target.closest("[data-open-incident]");
         if (button) openIncident(button.dataset.openIncident);
+    });
+    rows.addEventListener("click", event => {
+        const button = event.target.closest("[data-delete-incident]");
+        if (!button) return;
+        const incident = incidents.find(item => item.id === button.dataset.deleteIncident);
+        if (!incident || !window.confirm(`Supprimer définitivement l'incident ${incident.id} du journal ?`)) return;
+
+        const previousRemovedIds = removedIncidentIds;
+        if (incident.id === initialIncident.id) {
+            removedIncidentIds = new Set(removedIncidentIds);
+            removedIncidentIds.add(incident.id);
+        }
+        if (!saveIncidents(incidents.filter(item => item.id !== incident.id))) {
+            removedIncidentIds = previousRemovedIds;
+            return;
+        }
+        if (activeIncidentId === incident.id && dialog.open) dialog.close();
+        render();
+        message.textContent = `L'incident ${incident.id} a été supprimé du journal.`;
     });
     document.querySelector(".journal-close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", event => {
