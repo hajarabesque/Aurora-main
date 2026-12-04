@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consultez le journal de bord technique de la mission Aurora et le suivi transparent de ses incidents.">
+    <title>Journal de bord technique — Aurora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Rubik:wght@800&family=Saira:wght@400;600&display=swap">
+    <link rel="stylesheet" href="../Style/style.css">
+</head>
+<body>
+    <div id="header-slot"></div>
+    <script src="../js/load-header.js" defer></script>
+    <script src="../js/journal.js" defer></script>
+
+    <main class="journal">
+        <header class="journal-entete">
+            <p class="journal-surtitre">CENTRE DE CONTRÔLE AURORA · SUIVI TECHNIQUE</p>
+            <h1>Journal de bord technique</h1>
+            <p class="journal-intro">Ce journal présente les incidents signalés, leur état de suivi et les actions engagées. Les résolutions ne sont publiées qu’après validation.</p>
+            <div class="journal-mission" aria-live="polite">
+                <span class="journal-mission-puce" aria-hidden="true"></span>
+                <div>
+                    <span class="journal-label">État du suivi</span>
+                    <strong id="mission-status">Chargement du journal…</strong>
+                </div>
+                <span class="journal-mission-count" id="mission-count"></span>
+            </div>
+        </header>
+
+        <section class="journal-section" aria-labelledby="incidents-title">
+            <div class="journal-section-entete">
+                <div>
+                    <p class="journal-surtitre">REGISTRE DES ÉVÉNEMENTS</p>
+                    <h2 id="incidents-title">Incidents techniques</h2>
+                </div>
+                <div class="journal-section-actions">
+                    <p class="journal-maj">Dernière mise à jour <time id="journal-updated"></time></p>
+                    <button class="journal-primary" type="button" id="open-add-incident">Ajouter une situation</button>
+                </div>
+            </div>
+
+            <form class="journal-filtres" id="incident-filters" role="search">
+                <label class="journal-recherche">
+                    <span>Rechercher un incident</span>
+                    <input type="search" id="filter-query" placeholder="ID ou équipement" autocomplete="off">
+                </label>
+                <label>
+                    <span>Gravité</span>
+                    <select id="filter-severity">
+                        <option value="">Toutes</option>
+                        <option value="Faible">Faible</option>
+                        <option value="Moyenne">Moyenne</option>
+                        <option value="Haute">Haute</option>
+                    </select>
+                </label>
+                <label>
+                    <span>Statut</span>
+                    <select id="filter-status">
+                        <option value="">Tous</option>
+                        <option value="En cours">En cours</option>
+                        <option value="Résolu">Résolu</option>
+                    </select>
+                </label>
+                <p class="journal-tri"><span aria-hidden="true">↓</span> Date : du plus récent au plus ancien</p>
+            </form>
+
+            <div class="journal-table-wrap">
+                <table class="journal-table">
+                    <caption class="sr-only">Liste des incidents techniques, triés du plus récent au plus ancien</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">ID de l'incident</th>
+                            <th scope="col">Date et heure</th>
+                            <th scope="col">Équipement concerné</th>
+                            <th scope="col">Durée estimée</th>
+                            <th scope="col">Nature</th>
+                            <th scope="col">Description précise</th>
+                            <th scope="col">Gravité</th>
+                            <th scope="col">Statut</th>
+                            <th scope="col">Résolution</th>
+                        </tr>
+                    </thead>
+                    <tbody id="incident-rows"></tbody>
+                </table>
+                <p class="journal-vide" id="empty-results" hidden>Aucun incident ne correspond à ces filtres.</p>
+            </div>
+            <p class="journal-message" id="journal-message" role="status" aria-live="polite"></p>
+        </section>
+    </main>
+
+    <dialog class="journal-dialog" id="add-incident-dialog" aria-labelledby="add-dialog-title">
+        <div class="journal-dialog-head">
+            <div>
+                <p class="journal-surtitre">NOUVELLE ENTRÉE</p>
+                <h2 id="add-dialog-title">Ajouter une situation</h2>
+            </div>
+            <button class="journal-close" type="button" aria-label="Fermer le formulaire">&times;</button>
+        </div>
+        <form class="journal-add-form" id="add-incident-form">
+            <label>
+                <span>Date et heure de la situation</span>
+                <input type="datetime-local" id="new-date" required>
+            </label>
+            <label>
+                <span>Équipement concerné</span>
+                <input type="text" id="new-equipment" required maxlength="160">
+            </label>
+            <label>
+                <span>Durée estimée de réparation <small>(facultatif)</small></span>
+                <input type="text" id="new-estimate" maxlength="120" placeholder="Non renseignée">
+            </label>
+            <label>
+                <span>Nature</span>
+                <input type="text" id="new-nature" required maxlength="160">
+            </label>
+            <label>
+                <span>Description précise</span>
+                <textarea id="new-description" rows="3" required maxlength="1200"></textarea>
+            </label>
+            <label>
+                <span>Gravité</span>
+                <select id="new-severity" required>
+                    <option value="Faible">Faible</option>
+                    <option value="Moyenne">Moyenne</option>
+                    <option value="Haute">Haute</option>
+                </select>
+            </label>
+            <label>
+                <span>Statut</span>
+                <select id="new-status" required>
+                    <option value="En cours">En cours</option>
+                    <option value="Résolu">Résolu</option>
+                </select>
+            </label>
+            <label>
+                <span id="new-resolution-label">Résolution / suivi engagé</span>
+                <textarea id="new-resolution" rows="3" required maxlength="1200"></textarea>
+            </label>
+            <div class="journal-resolved-fields" id="new-resolved-fields" hidden>
+                <label>
+                    <span>Date et heure de résolution</span>
+                    <input type="datetime-local" id="new-resolved-at">
+                </label>
+                <label class="journal-checkbox">
+                    <input type="checkbox" id="new-equipment-operational">
+                    <span>Je confirme que l'équipement est de nouveau opérationnel</span>
+                </label>
+            </div>
+            <p class="journal-form-hint">Un incident ne sera enregistré comme résolu qu'après confirmation explicite de ce formulaire.</p>
+            <p class="journal-form-error" id="add-incident-error" role="alert"></p>
+            <div class="journal-form-actions">
+                <button class="journal-secondary" type="button" id="cancel-add-incident">Annuler</button>
+                <button class="journal-primary" type="submit">Enregistrer la situation</button>
+            </div>
+        </form>
+    </dialog>
+
+    <dialog class="journal-dialog" id="incident-dialog" aria-labelledby="dialog-title">
+        <div class="journal-dialog-head">
+            <div>
+                <p class="journal-surtitre">FICHE INCIDENT</p>
+                <h2 id="dialog-title"></h2>
+            </div>
+            <button class="journal-close" type="button" aria-label="Fermer la fiche incident">&times;</button>
+        </div>
+        <dl class="journal-details" id="incident-details"></dl>
+        <form class="journal-resolution" id="resolution-form" hidden>
+            <h3>Valider la résolution</h3>
+            <p>Renseignez les informations confirmées avant de publier le statut « Résolu ».</p>
+            <label>
+                <span>Date et heure de résolution</span>
+                <input type="datetime-local" id="resolution-date" required>
+            </label>
+            <label>
+                <span>Résumé de la solution appliquée</span>
+                <textarea id="resolution-summary" rows="3" required></textarea>
+            </label>
+            <label class="journal-checkbox">
+                <input type="checkbox" id="equipment-operational">
+                <span>Je confirme que l'équipement est de nouveau opérationnel</span>
+            </label>
+            <div class="journal-form-actions">
+                <button class="journal-secondary" type="button" id="cancel-resolution">Annuler</button>
+                <button class="journal-primary" type="submit">Confirmer la résolution</button>
+            </div>
+        </form>
+        <div class="journal-dialog-actions" id="dialog-actions">
+            <button class="journal-primary" type="button" id="start-resolution">Valider la résolution</button>
+        </div>
+    </dialog>
+
+    <footer class="footer">
+        <div class="logo-cadre logo-footer">
+            <img src="../img/logoFinal1.svg" alt="Logo Aurora">
+        </div>
+        <div class="footer-credits">
+            <p class="footer-equipe">Sunshine Lollipop<br>And<br>Rainbows</p>
+            <ul class="footer-noms">
+                <li>Hajar</li>
+                <li>Valentin</li>
+                <li>Mylo</li>
+                <li>Théo</li>
+                <li>Mailyse</li>
+                <li>Ilyess</li>
+                <li>Viktoriaa</li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

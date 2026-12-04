@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aurora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Rubik:wght@800&family=Saira:wght@400;600&display=swap">
+    <link rel="stylesheet" href="Style/style.css">
+</head>
+<body>
+    <div id="header-slot"></div>
+    <script src="js/load-header.js" defer></script>
+    <script src="js/carrousel.js" defer></script>
+
+    <main>
+        <section class="hero" aria-roledescription="carrousel" aria-label="Galerie de la mission">
+            <div class="carrousel" data-carrousel>
+                <div class="carrousel-piste">
+                    <figure class="slide">
+                        <img src="img/carrousel/visualisation-signal.jpg" alt="Visualisation des données du signal : signal anormal détecté dans la vallée d'Aurelia, secteur 7" width="1600" height="900">
+                    </figure>
+                    <figure class="slide">
+                        <img src="img/carrousel/premier-contact.jpg" alt="Affiche « Premier contact » : une main d'astronaute tendue vers Kepler-452c" width="1280" height="1600" loading="lazy">
+                    </figure>
+                    <figure class="slide">
+                        <img src="img/carrousel/cartographie-signal.jpg" alt="Cartographie du signal : carte de la vallée d'Aurelia et fiche du signal non identifié" width="1600" height="900" loading="lazy">
+                    </figure>
+                </div>
+                <button class="carrousel-fleche carrousel-prec" type="button" aria-label="Image précédente">&#8249;</button>
+                <button class="carrousel-fleche carrousel-suiv" type="button" aria-label="Image suivante">&#8250;</button>
+                <a class="btn carrousel-btn" href="pages/Galerie_photos.html">Galerie Photos</a>
+            </div>
+            <div class="carrousel-points" aria-label="Choisir une image"></div>
+        </section>
+
+        <section class="apropos" id="apropos">
+            <div class="apropos-texte">
+                <h2>C'est quoi Aurora ?</h2>
+                <p>En 2047, des télescopes détectent des signatures atmosphériques inhabituelles sur Kepler-452c, une planète rocheuse en zone habitable, à 1 400 
+                    années-lumière de la Terre. Trente ans plus tard, le vaisseau Odyssey IV et son équipage de six astronautes viennent d'entrer en orbite. Depuis le Centre 
+                    de Contrôle Aurora (CCA), notre cellule de communication vous fait vivre chaque événement de cette mission historique, en temps réel.
+                </p>
+            </div>
+            <div class="apropos-rect">
+                <img src="img/carrousel/premier-contact.jpg" alt="Illustration « Premier contact » : une main d'astronaute tendue vers la planète Kepler-452c" width="1280" height="1600" loading="lazy">
+            </div>
+        </section>
+
+        <section class="heros" id="heros">
+            <h2>NOS HEROS</h2>
+            <div class="heros-grid">
+                <div class="carte"><div class="portrait"><img src="img/equipage/heros-1.jpg" alt="Portrait du héros n°1" width="680" height="600" loading="lazy"></div><p>“If im gonna die, i want to die historic on the spaceroad”</p></div>
+                <div class="carte"><div class="portrait"><img src="img/equipage/heros-2.jpg" alt="Portrait du héros n°2" width="676" height="600" loading="lazy"></div><p>“見て、打ち勝った”</p></div>
+                <div class="carte"><div class="portrait"><img src="img/equipage/heros-3.jpg" alt="Portrait du héros n°3" width="675" height="600" loading="lazy"></div><p>“Impossible n’est pas humain”</p></div>
+                <div class="carte"><div class="portrait"><img src="img/equipage/heros-4.jpg" alt="Portrait du héros n°4" width="675" height="600" loading="lazy"></div><p>“Поїхали!”</p></div>
+                <div class="carte"><div class="portrait"><img src="img/equipage/heros-5.jpg" alt="Portrait du héros n°5" width="675" height="600" loading="lazy"></div><p>“Die Erde ist die Wiege der Menschheit, aber man kann nicht ewig in einer Wiege leben.”</p></div>
+                <div class="carte"><div class="portrait"><img src="img/equipage/images.jpeg" alt="Portrait du héros n°6" width="415" height="739" loading="lazy"></div><p>“Cuivanen ar hirnen im sinomë”</p></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="logo-cadre logo-footer">
+            <img src="img/logoFinal1.svg" alt="Logo Aurora">
+        </div>
+        <div class="footer-credits">
+            <p class="footer-equipe">Sunshine Lollipop<br>And<br>Rainbows</p>
+            <ul class="footer-noms">
+                <li>Hajar</li>
+                <li>Valentin</li>
+                <li>Mylo</li>
+                <li>Théo</li>
+                <li>Mailyse</li>
+                <li>Ilyess</li>
+                <li>Viktoriaa</li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerie Photos — Aurora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Rubik:wght@800&family=Saira:wght@400;600&display=swap">
+    <link rel="stylesheet" href="../Style/style.css">
+</head>
+<body>
+    <div id="header-slot"></div>
+    <script src="../js/load-header.js" defer></script>
+    <script src="../js/galerie.js" defer></script>
+
+    <main class="galerie">
+        <header class="galerie-entete">
+            <h1>GALERIE PHOTOS</h1>
+            <div class="galerie-filets" aria-hidden="true"></div>
+        </header>
+
+        <!-- Vitrine : rangées justifiées, chaque visuel garde ses proportions -->
+        <section class="vitrine" aria-label="Visuels de la mission">
+            <div class="vitrine-rangee">
+                <a class="vitrine-item" href="../img/carrousel/premier-contact.jpg" style="--ratio: 0.8">
+                    <img src="../img/carrousel/premier-contact.jpg" alt="Affiche « Premier contact » : une main d'astronaute tendue vers Kepler-452c" width="1280" height="1600">
+                    <span class="vitrine-legende">Premier contact</span>
+                </a>
+                <a class="vitrine-item" href="../img/carrousel/visualisation-signal.jpg" style="--ratio: 1.7778">
+                    <img src="../img/carrousel/visualisation-signal.jpg" alt="Visualisation des données du signal : signal anormal détecté dans la vallée d'Aurelia, secteur 7" width="1600" height="900">
+                    <span class="vitrine-legende">Visualisation des données du signal</span>
+                </a>
+            </div>
+
+            <div class="vitrine-rangee">
+                <a class="vitrine-item" href="../img/carrousel/cartographie-signal.jpg" style="--ratio: 1.7778">
+                    <img src="../img/carrousel/cartographie-signal.jpg" alt="Cartographie du signal : carte de la vallée d'Aurelia et fiche du signal non identifié" width="1600" height="900" loading="lazy">
+                    <span class="vitrine-legende">Cartographie du signal</span>
+                </a>
+
+                <div class="vitrine-docs" style="--ratio: 0.8">
+                    <h2>Documents</h2>
+                    <a class="doc" href="../img/galerie%20photo/Visuel%20citation%20spatiale%20DR_SELVA.pdf" target="_blank" rel="noopener">
+                        <span class="doc-badge">PDF</span>
+                        <span class="doc-titre">Visuel citation spatiale DR_SELVA</span>
+                        <span class="doc-action">Ouvrir&nbsp;↗</span>
+                    </a>
+                    <a class="doc" href="../img/galerie%20photo/Visuel%20d_alerte%20temp%C3%AAte.pdf" target="_blank" rel="noopener">
+                        <span class="doc-badge">PDF</span>
+                        <span class="doc-titre">Visuel d'alerte tempête</span>
+                        <span class="doc-action">Ouvrir&nbsp;↗</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Visionneuse plein écran -->
+    <dialog class="visionneuse" aria-label="Visionneuse d'images">
+        <figure class="visionneuse-cadre">
+            <img src="" alt="">
+            <figcaption></figcaption>
+        </figure>
+        <button class="visionneuse-fermer" type="button" aria-label="Fermer">&times;</button>
+        <button class="carrousel-fleche visionneuse-prec" type="button" aria-label="Image précédente">&#8249;</button>
+        <button class="carrousel-fleche visionneuse-suiv" type="button" aria-label="Image suivante">&#8250;</button>
+    </dialog>
+
+    <footer class="footer">
+        <div class="logo-cadre logo-footer">
+            <img src="../img/logoFinal1.svg" alt="Logo Aurora">
+        </div>
+        <div class="footer-credits">
+            <p class="footer-equipe">Sunshine Lollipop<br>And<br>Rainbows</p>
+            <ul class="footer-noms">
+                <li>Hajar</li>
+                <li>Valentin</li>
+                <li>Mylo</li>
+                <li>Théo</li>
+                <li>Mailyse</li>
+                <li>Ilyess</li>
+                <li>Viktoriaa</li>
+            </ul>
+        </div>
+    </footer>
+</body>
+</html>
