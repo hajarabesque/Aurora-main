@@ -152,6 +152,306 @@ img {
     );
 }
 
+/* ---------- Mode de communications dégradées ---------- */
+.storm-interface {
+    width: 100%;
+    padding-inline: var(--marge);
+}
+
+.storm-alert,
+.storm-normal {
+    width: 100%;
+    max-width: var(--largeur-max);
+    margin: 1rem auto 1.5rem;
+    border: 1px solid rgba(255, 143, 157, 0.5);
+    border-radius: 12px;
+    background:
+        linear-gradient(110deg, rgba(97, 30, 65, 0.96), rgba(30, 25, 70, 0.97) 55%, rgba(12, 47, 67, 0.96));
+    box-shadow: 0 8px 26px rgba(0, 0, 0, 0.24), inset 0 0 24px rgba(255, 77, 159, 0.06);
+}
+
+.storm-alert[hidden],
+.storm-normal[hidden] {
+    display: none;
+}
+
+.storm-alert {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(1rem, 2.5vw, 1.4rem);
+}
+
+.storm-alert::before {
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 4px;
+    background: linear-gradient(var(--rose), var(--orange), var(--cyan));
+    content: "";
+}
+
+.storm-alert-heading {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 1rem;
+}
+
+.storm-alert-light,
+.storm-signal-light {
+    display: block;
+    width: 13px;
+    height: 13px;
+    flex: 0 0 13px;
+    border-radius: 50%;
+    background: #FF7589;
+    box-shadow: 0 0 8px rgba(255, 117, 137, 0.8), 0 0 18px rgba(255, 77, 159, 0.4);
+    animation: storm-signal-fade 3.2s steps(1, end) infinite;
+}
+
+.storm-alert-copy h2 {
+    margin: 0;
+    color: #FFE5A8;
+    font-family: var(--police-titre);
+    font-size: clamp(0.95rem, 0.8rem + 0.8vw, 1.25rem);
+    font-weight: 500;
+    letter-spacing: 0.035em;
+}
+
+.storm-alert-copy p {
+    margin: 0.35rem 0 0;
+    color: rgba(255, 255, 255, 0.86);
+    font-size: 0.9rem;
+}
+
+.storm-alert-actions {
+    display: grid;
+    justify-items: end;
+    gap: 0.55rem;
+}
+
+.storm-comms-status {
+    color: #FFB2BC;
+    font-family: var(--police-titre);
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    animation: storm-status-fade 4.5s steps(1, end) infinite;
+}
+
+.storm-mode-toggle {
+    min-height: 42px;
+    padding: 0.55rem 0.85rem;
+    border: 1px solid rgba(246, 238, 219, 0.65);
+    border-radius: 7px;
+    background: rgba(22, 18, 59, 0.72);
+    color: var(--creme);
+    font-family: var(--police-display);
+    font-size: 0.72rem;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.storm-mode-toggle:hover {
+    border-color: var(--ligne-cyan);
+    background: rgba(98, 67, 229, 0.55);
+}
+
+.storm-mode-toggle:focus-visible {
+    outline: 3px solid var(--ligne-cyan);
+    outline-offset: 3px;
+}
+
+.storm-telemetry {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.8rem 1rem;
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.storm-telemetry[hidden] {
+    display: none;
+}
+
+.storm-telemetry-item {
+    display: grid;
+    gap: 0.1rem;
+}
+
+.storm-telemetry-item > span {
+    color: rgba(255, 255, 255, 0.63);
+    font-size: 0.72rem;
+}
+
+.storm-telemetry-item strong {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #C4F1F1;
+    font-size: 0.86rem;
+    font-weight: 600;
+}
+
+.storm-signal-light {
+    width: 8px;
+    height: 8px;
+    flex-basis: 8px;
+    background: var(--ligne-cyan);
+    box-shadow: 0 0 8px rgba(100, 203, 207, 0.8);
+    animation-delay: 0.7s;
+}
+
+.storm-simulation-note {
+    align-self: end;
+    margin: 0;
+    color: rgba(255, 229, 168, 0.75);
+    font-family: var(--police-titre);
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+}
+
+.storm-glitch-copy {
+    position: relative;
+    justify-self: end;
+    color: rgba(255, 255, 255, 0.48);
+    font-family: var(--police-titre);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    white-space: nowrap;
+}
+
+.storm-glitch-copy::after {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    background: #211b4d;
+    color: #FF9AAF;
+    content: attr(data-corrupt-text);
+    opacity: 0;
+    text-shadow: 2px 0 var(--cyan), -2px 0 var(--rose);
+    animation: storm-text-corruption 13s steps(1, end) infinite;
+}
+
+.storm-normal {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.75rem 1rem;
+    border-color: rgba(100, 203, 207, 0.42);
+    background: rgba(22, 18, 59, 0.9);
+    transition: opacity 0.7s ease, background-color 0.7s ease;
+}
+
+.storm-normal-indicator {
+    width: 10px;
+    height: 10px;
+    flex: 0 0 10px;
+    border-radius: 50%;
+    background: #9BD8B0;
+    box-shadow: 0 0 10px rgba(155, 216, 176, 0.6);
+}
+
+.storm-normal p {
+    flex: 1;
+    margin: 0;
+    color: #C8EAD2;
+    font-size: 0.85rem;
+}
+
+.storm-preference-note {
+    max-width: var(--largeur-max);
+    margin: -0.75rem auto 0.75rem;
+    color: #FFD39A;
+    font-size: 0.78rem;
+}
+
+.storm-preference-note:empty {
+    display: none;
+}
+
+body.mode-degrade::after {
+    position: fixed;
+    z-index: 100;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(to bottom, transparent 0, transparent 3px, rgba(120, 224, 240, 0.035) 4px, transparent 5px),
+        radial-gradient(circle at 18% 28%, rgba(255, 77, 159, 0.035) 0 1px, transparent 2px),
+        radial-gradient(circle at 76% 68%, rgba(11, 180, 203, 0.04) 0 1px, transparent 2px);
+    background-size: 100% 5px, 97px 83px, 131px 117px;
+    content: "";
+    opacity: 0.44;
+    pointer-events: none;
+    animation: storm-scan-drift 14s linear infinite;
+}
+
+body.mode-degrade main h1,
+body.mode-degrade main h2 {
+    text-shadow: 1px 0 rgba(255, 77, 159, 0.32), -1px 0 rgba(11, 180, 203, 0.34);
+    animation: storm-title-glitch 11s steps(1, end) infinite;
+}
+
+body.mode-degrade .header-lignes {
+    filter: drop-shadow(0 0 5px rgba(11, 180, 203, 0.48));
+}
+
+body.storm-stabilizing .storm-normal {
+    animation: storm-stabilize 0.8s ease-out both;
+}
+
+@keyframes storm-signal-fade {
+    0%, 88%, 92%, 100% { opacity: 1; }
+    90% { opacity: 0.28; }
+}
+
+@keyframes storm-status-fade {
+    0%, 72%, 77%, 100% { opacity: 1; }
+    74%, 76% { opacity: 0.62; }
+}
+
+@keyframes storm-text-corruption {
+    0%, 88%, 90%, 100% { opacity: 0; transform: translateX(0); }
+    89% { opacity: 1; transform: translateX(2px); }
+}
+
+@keyframes storm-title-glitch {
+    0%, 92%, 94%, 100% { transform: translateX(0); }
+    93% { transform: translateX(1px); }
+}
+
+@keyframes storm-scan-drift {
+    to { background-position: 0 70px, 97px 83px, -131px 117px; }
+}
+
+@keyframes storm-stabilize {
+    0% { opacity: 0.55; transform: translateY(3px); }
+    65% { opacity: 0.8; }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body.mode-degrade::after {
+        animation: none;
+        opacity: 0.18;
+    }
+
+    body.mode-degrade main h1,
+    body.mode-degrade main h2,
+    .storm-alert-light,
+    .storm-comms-status,
+    .storm-signal-light,
+    .storm-glitch-copy::after,
+    body.storm-stabilizing .storm-normal {
+        animation: none;
+    }
+
+    .storm-mode-toggle,
+    .storm-normal {
+        transition: none;
+    }
+}
+
 /* ---------- Boutons pilule ---------- */
 .btn {
     position: relative;
@@ -585,6 +885,10 @@ img {
         padding-block: 1rem;
     }
 
+    .storm-telemetry {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .nav {
         justify-content: center;
     }
@@ -610,6 +914,48 @@ img {
 @media (max-width: 560px) {
     .logo-header {
         width: 80px;
+    }
+
+    .storm-alert-heading {
+        grid-template-columns: auto minmax(0, 1fr);
+        align-items: start;
+    }
+
+    .storm-alert-light {
+        margin-top: 0.3rem;
+    }
+
+    .storm-alert-actions {
+        grid-column: 2;
+        justify-items: start;
+    }
+
+    .storm-comms-status {
+        font-size: 0.66rem;
+    }
+
+    .storm-telemetry {
+        gap: 0.75rem;
+    }
+
+    .storm-simulation-note {
+        grid-column: 1 / -1;
+    }
+
+    .storm-glitch-copy {
+        display: none;
+    }
+
+    .storm-normal {
+        flex-wrap: wrap;
+    }
+
+    .storm-normal p {
+        min-width: calc(100% - 24px);
+    }
+
+    .storm-mode-toggle-normal {
+        width: 100%;
     }
 
     .nav {

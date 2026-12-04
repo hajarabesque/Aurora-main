@@ -10,3 +10,44 @@
     </nav>
 </header>
 <div class="header-lignes" aria-hidden="true"></div>
+<aside class="storm-interface" aria-label="État simulé des communications">
+    <div class="storm-alert" id="storm-alert" role="status" aria-live="polite">
+        <div class="storm-alert-heading">
+            <span class="storm-alert-light" aria-hidden="true"></span>
+            <div class="storm-alert-copy">
+                <h2>ALERTE — TEMPÊTE SOLAIRE EN COURS</h2>
+                <p>Perturbations électromagnétiques détectées. Les communications de la mission sont actuellement dégradées.</p>
+            </div>
+            <div class="storm-alert-actions">
+                <span class="storm-comms-status" id="storm-comms-status">COMMUNICATIONS : DÉGRADÉES</span>
+                <button class="storm-mode-toggle" id="storm-disable" type="button" aria-pressed="true">RÉTABLIR LES COMMUNICATIONS</button>
+            </div>
+        </div>
+        <div class="storm-telemetry" id="storm-telemetry" aria-label="Simulation visuelle, pas de mesures réelles">
+            <div class="storm-telemetry-item">
+                <span>État du signal</span>
+                <strong><i class="storm-signal-light" aria-hidden="true"></i> Instable</strong>
+            </div>
+            <div class="storm-telemetry-item">
+                <span>Qualité de transmission</span>
+                <strong>Dégradée</strong>
+            </div>
+            <div class="storm-telemetry-item">
+                <span>Latence simulée</span>
+                <strong id="storm-latency">Élevée · 860 ms</strong>
+            </div>
+            <div class="storm-telemetry-item">
+                <span>Dernière synchronisation</span>
+                <strong>Interrompue</strong>
+            </div>
+            <p class="storm-simulation-note">SIMULATION VISUELLE · DONNÉES FICTIVES</p>
+            <span class="storm-glitch-copy" data-corrupt-text="C0MMUN!CATI0NS // SIG?AL PERDU" aria-hidden="true">TRANSMISSION // CANAL AUXILIAIRE</span>
+        </div>
+    </div>
+    <div class="storm-normal" id="storm-normal" hidden>
+        <span class="storm-normal-indicator" aria-hidden="true"></span>
+        <p id="storm-normal-status">Communications rétablies — interface stabilisée.</p>
+        <button class="storm-mode-toggle storm-mode-toggle-normal" id="storm-enable" type="button" aria-pressed="false">ACTIVER LE MODE DÉGRADÉ</button>
+    </div>
+    <p class="storm-preference-note" id="storm-preference-note" aria-live="polite"></p>
+</aside>

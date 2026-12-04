@@ -16,4 +16,63 @@ fetch(root + 'header.html')
                 a.href = root + href;
             }
         });
+        initializeStormMode(slot);
     });
+
+function initializeStormMode(slot) {
+    const body = document.body;
+    const alert = slot.querySelector('#storm-alert');
+    const telemetry = slot.querySelector('#storm-telemetry');
+    const normal = slot.querySelector('#storm-normal');
+    const status = slot.querySelector('#storm-comms-status');
+    const disableButton = slot.querySelector('#storm-disable');
+    const enableButton = slot.querySelector('#storm-enable');
+    const preferenceNote = slot.querySelector('#storm-preference-note');
+    const latency = slot.querySelector('#storm-latency');
+    let canPersist = true;
+    let enabled = body.classList.contains('mode-degrade');
+
+    try {
+        const preference = sessionStorage.getItem('aurora-storm-mode');
+        if (preference === 'normal') enabled = false;
+        if (preference === 'degraded') enabled = true;
+    } catch (error) {
+        canPersist = false;
+        preferenceNote.textContent = 'Le réglage du mode ne peut pas être mémorisé pour cette session.';
+    }
+
+    function setMode(nextEnabled, animate = true) {
+        enabled = nextEnabled;
+        body.classList.toggle('mode-degrade', enabled);
+        body.classList.remove('storm-stabilizing');
+        if (!enabled && animate) {
+            body.classList.add('storm-stabilizing');
+            window.setTimeout(() => body.classList.remove('storm-stabilizing'), 900);
+        }
+        alert.hidden = !enabled;
+        telemetry.hidden = !enabled;
+        normal.hidden = enabled;
+        status.textContent = enabled ? 'COMMUNICATIONS : DÉGRADÉES' : 'COMMUNICATIONS : STABILISÉES';
+        disableButton.setAttribute('aria-pressed', String(enabled));
+        enableButton.setAttribute('aria-pressed', String(enabled));
+
+        if (canPersist) {
+            try {
+                sessionStorage.setItem('aurora-storm-mode', enabled ? 'degraded' : 'normal');
+            } catch (error) {
+                canPersist = false;
+                preferenceNote.textContent = 'Le réglage du mode ne peut pas être mémorisé pour cette session.';
+            }
+        }
+    }
+
+    disableButton.addEventListener('click', () => setMode(false));
+    enableButton.addEventListener('click', () => setMode(true));
+    setMode(enabled, false);
+
+    window.setInterval(() => {
+        if (body.classList.contains('mode-degrade')) {
+            latency.textContent = `Élevée · ${820 + Math.floor(Math.random() * 121)} ms`;
+        }
+    }, 5000);
+}
