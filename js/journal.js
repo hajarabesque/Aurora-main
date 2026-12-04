@@ -247,7 +247,7 @@
         render();
         message.textContent = `L'incident ${incident.id} a été supprimé du journal.`;
     });
-    document.querySelector(".journal-close").addEventListener("click", () => dialog.close());
+    document.querySelector("#incident-dialog .journal-close").addEventListener("click", () => dialog.close());
     dialog.addEventListener("click", event => {
         if (event.target === dialog) dialog.close();
     });

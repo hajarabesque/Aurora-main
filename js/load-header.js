@@ -29,8 +29,11 @@ function initializeStormMode(slot) {
     const enableButton = slot.querySelector('#storm-enable');
     const preferenceNote = slot.querySelector('#storm-preference-note');
     const latency = slot.querySelector('#storm-latency');
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
     let canPersist = true;
     let enabled = body.classList.contains('mode-degrade');
+    let glitchTimer = null;
+    let burstTimer = null;
 
     try {
         const preference = sessionStorage.getItem('aurora-storm-mode');
@@ -39,6 +42,40 @@ function initializeStormMode(slot) {
     } catch (error) {
         canPersist = false;
         preferenceNote.textContent = 'Le réglage du mode ne peut pas être mémorisé pour cette session.';
+    }
+
+    function stopGlitchBursts() {
+        window.clearTimeout(glitchTimer);
+        window.clearTimeout(burstTimer);
+        glitchTimer = null;
+        burstTimer = null;
+        body.classList.remove('storm-glitch-burst', 'storm-signal-drop');
+        body.style.removeProperty('--storm-shift-x');
+        body.style.removeProperty('--storm-shift-reverse');
+    }
+
+    function scheduleGlitchBurst() {
+        if (!enabled || motionPreference.matches || glitchTimer !== null) return;
+        glitchTimer = window.setTimeout(() => {
+            glitchTimer = null;
+            if (!enabled || motionPreference.matches) return;
+
+            const shift = 2 + Math.floor(Math.random() * 5);
+            const direction = Math.random() < 0.5 ? -1 : 1;
+            const duration = 240 + Math.floor(Math.random() * 300);
+            body.style.setProperty('--storm-shift-x', `${shift * direction}px`);
+            body.style.setProperty('--storm-shift-reverse', `${shift * direction * -1}px`);
+            body.classList.add('storm-glitch-burst');
+            if (Math.random() < 0.28) body.classList.add('storm-signal-drop');
+
+            burstTimer = window.setTimeout(() => {
+                body.classList.remove('storm-glitch-burst', 'storm-signal-drop');
+                body.style.removeProperty('--storm-shift-x');
+                body.style.removeProperty('--storm-shift-reverse');
+                burstTimer = null;
+                scheduleGlitchBurst();
+            }, duration);
+        }, 2600 + Math.floor(Math.random() * 5200));
     }
 
     function setMode(nextEnabled, animate = true) {
@@ -56,6 +93,9 @@ function initializeStormMode(slot) {
         disableButton.setAttribute('aria-pressed', String(enabled));
         enableButton.setAttribute('aria-pressed', String(enabled));
 
+        if (enabled) scheduleGlitchBurst();
+        else stopGlitchBursts();
+
         if (canPersist) {
             try {
                 sessionStorage.setItem('aurora-storm-mode', enabled ? 'degraded' : 'normal');
@@ -68,6 +108,10 @@ function initializeStormMode(slot) {
 
     disableButton.addEventListener('click', () => setMode(false));
     enableButton.addEventListener('click', () => setMode(true));
+    motionPreference.addEventListener('change', () => {
+        if (motionPreference.matches) stopGlitchBursts();
+        else if (enabled) scheduleGlitchBurst();
+    });
     setMode(enabled, false);
 
     window.setInterval(() => {

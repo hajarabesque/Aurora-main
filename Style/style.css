@@ -205,6 +205,10 @@ img {
     border-radius: 50%;
     background: #FF7589;
     box-shadow: 0 0 8px rgba(255, 117, 137, 0.8), 0 0 18px rgba(255, 77, 159, 0.4);
+}
+
+body.mode-degrade .storm-alert-light,
+body.mode-degrade .storm-signal-light {
     animation: storm-signal-fade 3.2s steps(1, end) infinite;
 }
 
@@ -234,6 +238,9 @@ img {
     font-family: var(--police-titre);
     font-size: 0.72rem;
     letter-spacing: 0.06em;
+}
+
+body.mode-degrade .storm-comms-status {
     animation: storm-status-fade 4.5s steps(1, end) infinite;
 }
 
@@ -300,6 +307,9 @@ img {
     flex-basis: 8px;
     background: var(--ligne-cyan);
     box-shadow: 0 0 8px rgba(100, 203, 207, 0.8);
+}
+
+body.mode-degrade .storm-signal-light {
     animation-delay: 0.7s;
 }
 
@@ -331,6 +341,9 @@ img {
     content: attr(data-corrupt-text);
     opacity: 0;
     text-shadow: 2px 0 var(--cyan), -2px 0 var(--rose);
+}
+
+body.mode-degrade .storm-glitch-copy::after {
     animation: storm-text-corruption 13s steps(1, end) infinite;
 }
 
@@ -381,9 +394,25 @@ body.mode-degrade::after {
         radial-gradient(circle at 76% 68%, rgba(11, 180, 203, 0.04) 0 1px, transparent 2px);
     background-size: 100% 5px, 97px 83px, 131px 117px;
     content: "";
-    opacity: 0.44;
+    opacity: 0.58;
     pointer-events: none;
     animation: storm-scan-drift 14s linear infinite;
+}
+
+body.mode-degrade {
+    overflow-x: clip;
+}
+
+body.mode-degrade::before {
+    position: fixed;
+    z-index: 99;
+    inset: 0;
+    background-image:
+        repeating-linear-gradient(90deg, rgba(255, 54, 105, 0.018) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(0deg, transparent 0 7px, rgba(96, 238, 255, 0.022) 7px 8px);
+    content: "";
+    opacity: 0.8;
+    pointer-events: none;
 }
 
 body.mode-degrade main h1,
@@ -394,6 +423,55 @@ body.mode-degrade main h2 {
 
 body.mode-degrade .header-lignes {
     filter: drop-shadow(0 0 5px rgba(11, 180, 203, 0.48));
+}
+
+body.mode-degrade.storm-glitch-burst::before {
+    background-color: rgba(8, 5, 20, 0.12);
+    background-image:
+        linear-gradient(transparent 12%, rgba(255, 48, 101, 0.7) 12.2% 12.8%, transparent 13%),
+        linear-gradient(transparent 61%, rgba(50, 233, 255, 0.62) 61.2% 62%, transparent 62.2%),
+        repeating-linear-gradient(90deg, rgba(255, 73, 119, 0.3) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(177, 251, 255, 0.28) 3px 4px);
+    opacity: 0.72;
+    animation: storm-pixel-rips 0.42s steps(3, end) both;
+}
+
+body.mode-degrade.storm-glitch-burst::after {
+    opacity: 0.9;
+    animation: storm-scan-burst 0.38s steps(2, end) both;
+}
+
+body.mode-degrade.storm-signal-drop::before {
+    background-color: transparent;
+    background-image:
+        linear-gradient(transparent 42%, rgba(5, 4, 14, 0.24) 42.2% 46%, transparent 46.2%),
+        linear-gradient(transparent 12%, rgba(255, 48, 101, 0.7) 12.2% 12.8%, transparent 13%),
+        linear-gradient(transparent 61%, rgba(50, 233, 255, 0.62) 61.2% 62%, transparent 62.2%),
+        repeating-linear-gradient(90deg, rgba(255, 73, 119, 0.3) 0 1px, transparent 1px 5px),
+        repeating-linear-gradient(0deg, transparent 0 3px, rgba(177, 251, 255, 0.28) 3px 4px);
+    mix-blend-mode: screen;
+}
+
+body.mode-degrade.storm-glitch-burst main h1,
+body.mode-degrade.storm-glitch-burst main h2 {
+    text-shadow:
+        -3px 0 rgba(255, 52, 105, 0.92),
+        3px 0 rgba(35, 231, 255, 0.92),
+        0 0 16px rgba(255, 77, 159, 0.45);
+    animation: storm-burst-heading 0.38s steps(2, end) both;
+}
+
+body.mode-degrade.storm-glitch-burst .hero,
+body.mode-degrade.storm-glitch-burst .journal-section,
+body.mode-degrade.storm-glitch-burst .vitrine-item,
+body.mode-degrade.storm-glitch-burst .vitrine-docs,
+body.mode-degrade.storm-glitch-burst .heros-grid {
+    filter: saturate(1.18) contrast(1.04);
+    box-shadow: 2px 0 rgba(255, 59, 113, 0.52), -2px 0 rgba(41, 231, 255, 0.5);
+}
+
+body.mode-degrade.storm-glitch-burst .header-lignes {
+    filter: hue-rotate(70deg) saturate(1.8) drop-shadow(0 0 9px rgba(11, 180, 203, 0.8));
 }
 
 body.storm-stabilizing .storm-normal {
@@ -424,6 +502,26 @@ body.storm-stabilizing .storm-normal {
     to { background-position: 0 70px, 97px 83px, -131px 117px; }
 }
 
+@keyframes storm-pixel-rips {
+    0% { clip-path: inset(17% 0 77% 0); transform: translateX(var(--storm-shift-x)); }
+    24% { clip-path: inset(54% 0 43% 0); transform: translateX(var(--storm-shift-reverse)); }
+    49% { clip-path: inset(31% 0 63% 0); transform: translateX(var(--storm-shift-x)); }
+    73% { clip-path: inset(78% 0 17% 0); transform: translateX(var(--storm-shift-reverse)); }
+    100% { clip-path: inset(0 0 100% 0); transform: translateX(0); opacity: 0; }
+}
+
+@keyframes storm-scan-burst {
+    0%, 100% { background-position: 0 0, 97px 83px, -131px 117px; }
+    35% { background-position: 0 12px, -40px 30px, 80px -30px; }
+    70% { background-position: 0 -7px, 54px -21px, -15px 64px; }
+}
+
+@keyframes storm-burst-heading {
+    0%, 100% { transform: translateX(0) skewX(0); }
+    28% { transform: translateX(var(--storm-shift-x)) skewX(-1.5deg); }
+    62% { transform: translateX(var(--storm-shift-reverse)) skewX(1deg); }
+}
+
 @keyframes storm-stabilize {
     0% { opacity: 0.55; transform: translateY(3px); }
     65% { opacity: 0.8; }
@@ -436,6 +534,10 @@ body.storm-stabilizing .storm-normal {
         opacity: 0.18;
     }
 
+    body.mode-degrade::before {
+        opacity: 0.12;
+    }
+
     body.mode-degrade main h1,
     body.mode-degrade main h2,
     .storm-alert-light,
@@ -444,6 +546,18 @@ body.storm-stabilizing .storm-normal {
     .storm-glitch-copy::after,
     body.storm-stabilizing .storm-normal {
         animation: none;
+    }
+
+    body.mode-degrade.storm-glitch-burst::before,
+    body.mode-degrade.storm-glitch-burst::after,
+    body.mode-degrade.storm-glitch-burst main h1,
+    body.mode-degrade.storm-glitch-burst main h2 {
+        animation: none;
+    }
+
+    body.mode-degrade.storm-glitch-burst::before,
+    body.mode-degrade.storm-glitch-burst::after {
+        opacity: 0.12;
     }
 
     .storm-mode-toggle,
