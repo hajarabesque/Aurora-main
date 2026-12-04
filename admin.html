@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Administration des alertes — Aurora</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&family=Rubik:wght@800&family=Saira:wght@400;600&display=swap">
+    <link rel="stylesheet" href="Style/style.css">
+</head>
+<body class="mode-degrade">
+    <div id="header-slot"></div>
+    <script src="js/load-header.js" defer></script>
+    <script src="js/admin-alert.js" defer></script>
+
+    <main class="alerte-admin">
+        <header class="alerte-admin-heading">
+            <p class="signal-kicker">CENTRE DE CONTRÔLE AURORA</p>
+            <h1>Administration du système d'alerte</h1>
+            <p>Les changements ne sont publiés qu'après enregistrement. Les brouillons et les informations confidentielles restent sur le serveur.</p>
+        </header>
+
+        <p class="admin-status" id="admin-status" role="status" aria-live="polite"></p>
+
+        <form class="admin-panel admin-login" id="admin-login-form">
+            <h2>Connexion sécurisée</h2>
+            <label class="admin-field">
+                <span>Mot de passe administrateur</span>
+                <input type="password" name="password" autocomplete="current-password" required>
+            </label>
+            <button class="admin-button" type="submit">Se connecter</button>
+            <p class="admin-help">L'accès d'administration doit être configuré sur le serveur. Cette page ne contient aucun mot de passe.</p>
+        </form>
+
+        <div id="admin-dashboard" hidden>
+            <div class="admin-dashboard-heading">
+                <p>Session authentifiée. Les données privées ne sont chargées qu'après vérification côté serveur.</p>
+                <button class="admin-button admin-button-secondary" id="admin-logout" type="button">Se déconnecter</button>
+            </div>
+
+            <form class="admin-panel" id="alert-edit-form">
+                <h2>Publication de l'alerte</h2>
+                <div class="admin-fields-grid">
+                    <label class="admin-field">
+                        <span>Niveau de visibilité</span>
+                        <select name="visibility" required>
+                            <option value="CONFIDENTIEL">CONFIDENTIEL</option>
+                            <option value="INFORMATION PARTIELLE">INFORMATION PARTIELLE</option>
+                            <option value="PUBLIC">PUBLIC</option>
+                        </select>
+                    </label>
+                    <label class="admin-field">
+                        <span>Statut de l'alerte</span>
+                        <input name="status" type="text" maxlength="180" required>
+                    </label>
+                    <label class="admin-field">
+                        <span>Date et heure de détection</span>
+                        <input name="detected_at" type="datetime-local">
+                    </label>
+                    <label class="admin-field">
+                        <span>Statut de l'analyse</span>
+                        <input name="analysis_status" type="text" maxlength="180">
+                    </label>
+                    <label class="admin-field">
+                        <span>Référence de l'alerte</span>
+                        <input name="reference" type="text" maxlength="100">
+                    </label>
+                </div>
+
+                <div class="admin-message-grid">
+                    <label class="admin-field">
+                        <span>Message CONFIDENTIEL — affiché aux visiteurs</span>
+                        <textarea name="message_confidential" rows="4" maxlength="2000" required></textarea>
+                    </label>
+                    <label class="admin-field">
+                        <span>Message INFORMATION PARTIELLE</span>
+                        <textarea name="message_partial" rows="4" maxlength="2000"></textarea>
+                    </label>
+                    <label class="admin-field">
+                        <span>Communication PUBLIC</span>
+                        <textarea name="message_public" rows="4" maxlength="2000"></textarea>
+                    </label>
+                </div>
+
+                <div class="admin-save-row">
+                    <p class="admin-save-status" id="admin-save-status" role="status" aria-live="polite"></p>
+                    <button class="admin-button" type="submit">Enregistrer les changements</button>
+                </div>
+            </form>
+
+            <section class="admin-panel" aria-labelledby="admin-updates-title">
+                <h2 id="admin-updates-title">Historique et mises à jour</h2>
+                <p class="admin-help">Une mise à jour est visible du public uniquement si elle est marquée comme publiée et si son niveau est autorisé par le niveau général de l'alerte.</p>
+                <ol class="admin-update-list" id="admin-update-list"></ol>
+
+                <form class="admin-update-form" id="admin-add-update-form">
+                    <h3>Ajouter une mise à jour</h3>
+                    <div class="admin-fields-grid">
+                        <label class="admin-field">
+                            <span>Date et heure</span>
+                            <input name="at" type="datetime-local" required>
+                        </label>
+                        <label class="admin-field">
+                            <span>Titre</span>
+                            <input name="title" type="text" maxlength="160" required>
+                        </label>
+                        <label class="admin-field">
+                            <span>Rubrique</span>
+                            <select name="category" required>
+                                <option value="informations_complementaires">Informations complémentaires</option>
+                                <option value="resultats_analyses">Résultats des analyses</option>
+                                <option value="evolution_signal">Évolution du signal</option>
+                                <option value="communications_officielles">Communications officielles</option>
+                            </select>
+                        </label>
+                        <label class="admin-field">
+                            <span>Niveau de confidentialité</span>
+                            <select name="level" required>
+                                <option value="CONFIDENTIEL">CONFIDENTIEL</option>
+                                <option value="INFORMATION PARTIELLE">INFORMATION PARTIELLE</option>
+                                <option value="PUBLIC">PUBLIC</option>
+                            </select>
+                        </label>
+                        <label class="admin-field admin-field-full">
+                            <span>Description</span>
+                            <textarea name="description" rows="4" maxlength="4000" required></textarea>
+                        </label>
+                    </div>
+                    <label class="admin-checkbox">
+                        <input name="published" type="checkbox">
+                        <span>Publication explicitement autorisée</span>
+                    </label>
+                    <button class="admin-button" type="submit">Ajouter à l'historique</button>
+                </form>
+            </section>
+        </div>
+
+        <p class="admin-back-link"><a href="index.html#derniere-alerte">Retour à l'alerte publique</a></p>
+    </main>
+</body>
+</html>

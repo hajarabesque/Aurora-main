@@ -2122,3 +2122,685 @@ body.storm-stabilizing .storm-normal {
         scroll-behavior: auto;
     }
 }
+
+/* =========================================================
+   Veille et publication des alertes
+   ========================================================= */
+.signal-veille {
+    position: relative;
+    isolation: isolate;
+    width: min(calc(100% - 2 * var(--marge)), 1080px);
+    margin: clamp(2rem, 5vw, 4.5rem) auto clamp(4rem, 8vw, 7rem);
+    padding: clamp(1.2rem, 4vw, 2.8rem);
+    overflow: hidden;
+    border: 1px solid rgba(100, 203, 207, 0.48);
+    border-radius: 22px;
+    background:
+        var(--grain),
+        radial-gradient(ellipse at 92% 8%, rgba(11, 180, 203, 0.12), transparent 38%),
+        linear-gradient(145deg, rgba(22, 18, 59, 0.97), rgba(29, 20, 66, 0.94));
+    box-shadow: 0 18px 55px rgba(0, 0, 0, 0.28), 0 0 32px rgba(11, 180, 203, 0.08);
+}
+
+.signal-veille::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0 0 auto;
+    height: 3px;
+    background: linear-gradient(90deg, var(--ligne-cyan), var(--violet), var(--rose));
+    content: "";
+}
+
+.signal-veille-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+}
+
+.signal-kicker {
+    margin: 0 0 0.6rem;
+    color: var(--ligne-cyan);
+    font-family: var(--police-titre);
+    font-size: 0.72rem;
+    letter-spacing: 0.16em;
+}
+
+.signal-veille h1,
+.alerte-admin-heading h1 {
+    margin: 0;
+    font-family: var(--police-titre);
+    font-size: clamp(1.45rem, 1rem + 1.8vw, 2.25rem);
+    font-weight: 500;
+    line-height: 1.28;
+    overflow-wrap: anywhere;
+}
+
+.signal-veille h1 span {
+    color: var(--creme);
+}
+
+.signal-radar {
+    position: relative;
+    display: grid;
+    flex: 0 0 96px;
+    place-items: center;
+    width: 96px;
+    height: 96px;
+    border: 1px solid rgba(100, 203, 207, 0.32);
+    border-radius: 50%;
+    background:
+        linear-gradient(90deg, transparent 49.5%, rgba(100, 203, 207, 0.2) 50%, transparent 50.5%),
+        linear-gradient(transparent 49.5%, rgba(100, 203, 207, 0.2) 50%, transparent 50.5%),
+        radial-gradient(circle, rgba(100, 203, 207, 0.09), rgba(22, 18, 59, 0.4) 68%);
+}
+
+.signal-radar-ring {
+    position: absolute;
+    inset: 13px;
+    border: 1px solid rgba(100, 203, 207, 0.38);
+    border-radius: 50%;
+}
+
+.signal-radar-ring:nth-child(2) {
+    inset: 29px;
+    border-color: rgba(100, 203, 207, 0.52);
+}
+
+.signal-radar-sweep {
+    position: absolute;
+    inset: 4px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, transparent 0 290deg, rgba(11, 180, 203, 0.02) 315deg, rgba(11, 180, 203, 0.55) 360deg);
+    animation: signal-radar-rotate 5s linear infinite;
+}
+
+.signal-radar-dot {
+    position: relative;
+    z-index: 1;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #FFD28A;
+    box-shadow: 0 0 9px #FFD28A, 0 0 20px rgba(255, 210, 138, 0.7);
+    animation: signal-dot-pulse 2.4s ease-in-out infinite;
+}
+
+.signal-state-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.8rem;
+    margin-top: 1.5rem;
+}
+
+.signal-state {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0;
+    color: #FFE1A8;
+    font-size: 0.88rem;
+    letter-spacing: 0.045em;
+}
+
+.signal-pulse,
+.signal-section-mark {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 10px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #FFD28A;
+    box-shadow: 0 0 10px rgba(255, 210, 138, 0.75);
+}
+
+.signal-pulse::after {
+    position: absolute;
+    inset: -5px;
+    border: 1px solid rgba(255, 210, 138, 0.6);
+    border-radius: 50%;
+    animation: signal-pulse-ring 2.4s ease-out infinite;
+    content: "";
+}
+
+.signal-visibility {
+    display: inline-flex;
+    align-items: center;
+    min-height: 30px;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid rgba(255, 210, 138, 0.6);
+    border-radius: 999px;
+    background: rgba(238, 136, 54, 0.13);
+    color: #FFE1A8;
+    font-family: var(--police-titre);
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    text-align: center;
+}
+
+.signal-visibility-partial {
+    border-color: rgba(100, 203, 207, 0.65);
+    background: rgba(11, 180, 203, 0.13);
+    color: #A7E9ED;
+}
+
+.signal-visibility-public {
+    border-color: rgba(155, 216, 176, 0.65);
+    background: rgba(72, 155, 102, 0.16);
+    color: #B9F0CA;
+}
+
+.signal-message {
+    max-width: 850px;
+    margin: 1rem 0 1.4rem;
+    color: rgba(255, 255, 255, 0.9);
+    font-size: clamp(1rem, 0.9rem + 0.35vw, 1.15rem);
+}
+
+.signal-meta {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    border-block: 1px solid rgba(100, 203, 207, 0.24);
+}
+
+.signal-meta > div {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    min-width: 0;
+    padding: 0.9rem 0.8rem;
+    border-right: 1px solid rgba(100, 203, 207, 0.17);
+}
+
+.signal-meta > div:first-child {
+    padding-left: 0;
+}
+
+.signal-meta > div:last-child {
+    padding-right: 0;
+    border-right: 0;
+}
+
+.signal-meta span {
+    color: rgba(255, 255, 255, 0.65);
+    font-size: 0.78rem;
+}
+
+.signal-meta strong {
+    overflow-wrap: anywhere;
+    color: var(--creme);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.signal-sync {
+    min-height: 1.2em;
+    margin: 0.55rem 0 0;
+    color: rgba(255, 255, 255, 0.56);
+    font-size: 0.75rem;
+    text-align: right;
+}
+
+.signal-pending,
+.signal-details,
+.signal-history {
+    margin-top: 1.8rem;
+}
+
+.signal-pending {
+    padding: 1rem 1.1rem;
+    border-left: 3px solid var(--orange);
+    background: rgba(238, 136, 54, 0.08);
+}
+
+.signal-pending[hidden] {
+    display: none;
+}
+
+.signal-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-bottom: 0.8rem;
+}
+
+.signal-section-mark {
+    flex-basis: 7px;
+    width: 7px;
+    height: 7px;
+    background: var(--ligne-cyan);
+    box-shadow: 0 0 8px rgba(100, 203, 207, 0.65);
+}
+
+.signal-section-heading h2 {
+    margin: 0;
+    color: var(--ligne-cyan);
+    font-family: var(--police-titre);
+    font-size: clamp(0.82rem, 0.75rem + 0.3vw, 1rem);
+    font-weight: 500;
+    letter-spacing: 0.07em;
+}
+
+.signal-pending > p,
+.signal-category-grid p,
+.signal-history-item > p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.9rem;
+}
+
+.signal-category-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.8rem;
+}
+
+.signal-category-grid article {
+    min-width: 0;
+    padding: 1rem;
+    border: 1px solid rgba(100, 203, 207, 0.2);
+    border-radius: 10px;
+    background: rgba(10, 8, 28, 0.2);
+}
+
+.signal-category-grid h3,
+.signal-history-item h3 {
+    margin: 0 0 0.45rem;
+    color: var(--creme);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.signal-category-entry + .signal-category-entry {
+    margin-top: 0.7rem;
+    padding-top: 0.7rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.signal-empty {
+    color: rgba(255, 255, 255, 0.58) !important;
+    font-size: 0.84rem !important;
+}
+
+.signal-history {
+    padding-top: 1.4rem;
+    border-top: 1px solid rgba(100, 203, 207, 0.22);
+}
+
+.signal-history ol {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.signal-history-item {
+    padding: 0.9rem 1rem;
+    border: 1px solid rgba(100, 203, 207, 0.2);
+    border-radius: 10px;
+    background: rgba(10, 8, 28, 0.2);
+}
+
+.signal-history-heading {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.35rem 0.8rem;
+    margin-bottom: 0.35rem;
+}
+
+.signal-history-heading h3 {
+    flex: 1 1 220px;
+    margin-bottom: 0;
+}
+
+.signal-history-heading time {
+    color: rgba(255, 255, 255, 0.6);
+    font-size: 0.78rem;
+}
+
+.signal-history-level {
+    color: var(--ligne-cyan);
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+@keyframes signal-radar-rotate {
+    to { transform: rotate(360deg); }
+}
+
+@keyframes signal-dot-pulse {
+    50% { opacity: 0.55; transform: scale(0.82); }
+}
+
+@keyframes signal-pulse-ring {
+    0% { opacity: 0.8; transform: scale(0.6); }
+    100% { opacity: 0; transform: scale(1.8); }
+}
+
+.alerte-admin {
+    width: min(calc(100% - 2 * var(--marge)), 1000px);
+    margin: 0 auto;
+    padding-bottom: clamp(3rem, 7vw, 6rem);
+}
+
+.alerte-admin-heading {
+    padding-block: clamp(2rem, 5vw, 4rem) 1.5rem;
+}
+
+.alerte-admin-heading > p:last-child {
+    max-width: 700px;
+    margin: 0.8rem 0 0;
+    color: rgba(255, 255, 255, 0.76);
+}
+
+.admin-status {
+    min-height: 1.5em;
+    margin: 0 0 0.8rem;
+    color: #B9F0CA;
+}
+
+.admin-status-error {
+    color: #FFB2BC;
+}
+
+.admin-panel {
+    display: grid;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+    padding: clamp(1rem, 3vw, 1.8rem);
+    border: 1px solid rgba(100, 203, 207, 0.35);
+    border-radius: 16px;
+    background: rgba(22, 18, 59, 0.87);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+}
+
+.admin-panel[hidden],
+#admin-dashboard[hidden] {
+    display: none;
+}
+
+.admin-panel h2 {
+    margin: 0;
+    font-family: var(--police-titre);
+    font-size: clamp(1.2rem, 1rem + 0.6vw, 1.55rem);
+    font-weight: 500;
+}
+
+.admin-field {
+    display: grid;
+    align-content: start;
+    gap: 0.35rem;
+    min-width: 0;
+}
+
+.admin-field > span {
+    color: rgba(255, 255, 255, 0.78);
+    font-size: 0.84rem;
+}
+
+.admin-field input,
+.admin-field select,
+.admin-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.6rem 0.72rem;
+    border: 1px solid rgba(100, 203, 207, 0.5);
+    border-radius: 8px;
+    background: #211b4d;
+    color: var(--texte);
+    font: inherit;
+}
+
+.admin-field textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.admin-field input:focus-visible,
+.admin-field select:focus-visible,
+.admin-field textarea:focus-visible,
+.admin-button:focus-visible {
+    outline: 3px solid var(--ligne-cyan);
+    outline-offset: 2px;
+}
+
+.admin-fields-grid,
+.admin-message-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.admin-message-grid {
+    grid-template-columns: 1fr;
+}
+
+.admin-save-row,
+.admin-dashboard-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.admin-save-status,
+.admin-dashboard-heading p,
+.admin-help {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.67);
+    font-size: 0.86rem;
+}
+
+.admin-button {
+    min-height: 44px;
+    padding: 0.6rem 1rem;
+    border: 1px solid var(--ligne-cyan);
+    border-radius: 8px;
+    background: var(--violet-bleu);
+    color: white;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.admin-button:hover {
+    background: var(--violet);
+}
+
+.admin-button:disabled {
+    cursor: wait;
+    opacity: 0.65;
+}
+
+.admin-button-secondary {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: transparent;
+}
+
+.admin-button-danger {
+    min-height: 38px;
+    border-color: rgba(255, 143, 157, 0.65);
+    background: rgba(220, 65, 92, 0.14);
+    color: #FFB2BC;
+}
+
+.admin-update-list {
+    display: grid;
+    gap: 0.7rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.admin-update-empty {
+    color: rgba(255, 255, 255, 0.62);
+}
+
+.admin-update-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(190px, 0.55fr);
+    gap: 1rem;
+    padding: 1rem;
+    border: 1px solid rgba(100, 203, 207, 0.24);
+    border-radius: 10px;
+}
+
+.admin-update-details h3,
+.admin-update-form h3 {
+    margin: 0 0 0.35rem;
+    color: var(--creme);
+    font-size: 1rem;
+}
+
+.admin-update-details p {
+    margin: 0.25rem 0 0;
+    color: rgba(255, 255, 255, 0.72);
+    overflow-wrap: anywhere;
+}
+
+.admin-update-details p:nth-of-type(1) {
+    color: var(--ligne-cyan);
+    font-size: 0.78rem;
+}
+
+.admin-update-controls {
+    display: grid;
+    align-content: start;
+    gap: 0.7rem;
+}
+
+.admin-checkbox {
+    display: flex;
+    align-items: start;
+    gap: 0.55rem;
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 0.86rem;
+}
+
+.admin-checkbox input {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 18px;
+    margin: 0.15rem 0 0;
+    accent-color: var(--cyan);
+}
+
+.admin-update-form {
+    display: grid;
+    gap: 1rem;
+    margin-top: 0.6rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.admin-field-full {
+    grid-column: 1 / -1;
+}
+
+.admin-back-link {
+    margin: 1.5rem 0 0;
+    text-align: center;
+}
+
+.admin-back-link a {
+    color: var(--ligne-cyan);
+}
+
+@media (max-width: 700px) {
+    .signal-veille {
+        width: calc(100% - 2 * var(--marge));
+    }
+
+    .signal-veille-head {
+        align-items: start;
+    }
+
+    .signal-radar {
+        flex-basis: 72px;
+        width: 72px;
+        height: 72px;
+    }
+
+    .signal-radar-ring {
+        inset: 10px;
+    }
+
+    .signal-radar-ring:nth-child(2) {
+        inset: 22px;
+    }
+
+    .signal-meta {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .signal-meta > div:nth-child(2) {
+        border-right: 0;
+    }
+
+    .signal-meta > div:nth-child(n + 3) {
+        border-top: 1px solid rgba(100, 203, 207, 0.17);
+    }
+
+    .signal-meta > div:nth-child(3) {
+        padding-left: 0;
+    }
+
+    .admin-update-item {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 520px) {
+    .signal-veille-head {
+        gap: 0.6rem;
+    }
+
+    .signal-radar {
+        flex-basis: 54px;
+        width: 54px;
+        height: 54px;
+        margin-top: 0.4rem;
+    }
+
+    .signal-radar-ring {
+        inset: 7px;
+    }
+
+    .signal-radar-ring:nth-child(2) {
+        inset: 17px;
+    }
+
+    .signal-state-row {
+        align-items: start;
+        flex-direction: column;
+    }
+
+    .signal-category-grid,
+    .admin-fields-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-save-row,
+    .admin-dashboard-heading {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .admin-save-row .admin-button,
+    .admin-dashboard-heading .admin-button,
+    .admin-login .admin-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .signal-radar-sweep,
+    .signal-radar-dot,
+    .signal-pulse::after {
+        animation: none;
+    }
+}

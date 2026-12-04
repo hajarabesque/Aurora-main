@@ -13,8 +13,68 @@
     <div id="header-slot"></div>
     <script src="js/load-header.js" defer></script>
     <script src="js/carrousel.js" defer></script>
+    <script src="js/alert-public.js" defer></script>
 
     <main>
+        <section class="signal-veille" id="derniere-alerte" aria-labelledby="signal-title">
+            <div class="signal-veille-head">
+                <div>
+                    <p class="signal-kicker">VEILLE DU CENTRE DE CONTRÔLE</p>
+                    <h1 id="signal-title">DERNIÈRE ALERTE <span>— SIGNAL ANORMAL DÉTECTÉ</span></h1>
+                </div>
+                <div class="signal-radar" role="img" aria-label="Indicateur animé de détection">
+                    <span class="signal-radar-ring"></span>
+                    <span class="signal-radar-ring"></span>
+                    <span class="signal-radar-sweep"></span>
+                    <span class="signal-radar-dot"></span>
+                </div>
+            </div>
+
+            <div class="signal-state-row">
+                <p class="signal-state"><span class="signal-pulse" aria-hidden="true"></span><strong id="alert-status">ACTIVITÉ INHABITUELLE DÉTECTÉE</strong></p>
+                <span class="signal-visibility" id="alert-visibility">CONFIDENTIEL</span>
+            </div>
+
+            <p class="signal-message" id="alert-message" aria-live="polite">Nos systèmes de surveillance ont détecté un signal inhabituel. L'événement fait actuellement l'objet d'analyses complémentaires. De nouvelles informations seront communiquées lorsque les éléments pourront être rendus publics.</p>
+
+            <div class="signal-meta" aria-label="Informations de l'alerte">
+                <div><span>Date et heure de détection</span><strong id="alert-detected-at">Non communiqué</strong></div>
+                <div><span>Statut de l'analyse</span><strong id="alert-analysis-status">Analyses complémentaires en cours</strong></div>
+                <div><span>Dernière mise à jour</span><strong id="alert-last-updated">Non communiqué</strong></div>
+                <div><span>Référence</span><strong id="alert-reference">Non communiqué</strong></div>
+            </div>
+            <p class="signal-sync" id="alert-sync-state" role="status" aria-live="polite">Synchronisation des informations autorisées…</p>
+
+            <section class="signal-pending" id="alert-pending" aria-labelledby="pending-title">
+                <div class="signal-section-heading">
+                    <span class="signal-section-mark" aria-hidden="true"></span>
+                    <h2 id="pending-title">INFORMATIONS EN ATTENTE DE PUBLICATION</h2>
+                </div>
+                <p id="alert-pending-message">Certaines informations relatives à cet événement ne sont pas encore disponibles au public. Cette section sera actualisée dès que leur publication sera autorisée.</p>
+            </section>
+
+            <section class="signal-details" aria-labelledby="alert-details-title">
+                <div class="signal-section-heading">
+                    <span class="signal-section-mark" aria-hidden="true"></span>
+                    <h2 id="alert-details-title">INFORMATIONS COMMUNIQUÉES</h2>
+                </div>
+                <div class="signal-category-grid">
+                    <article data-alert-category="informations_complementaires"><h3>Informations complémentaires</h3><p>Aucune information publique disponible dans cette rubrique.</p></article>
+                    <article data-alert-category="resultats_analyses"><h3>Résultats des analyses</h3><p>Aucune information publique disponible dans cette rubrique.</p></article>
+                    <article data-alert-category="evolution_signal"><h3>Évolution du signal</h3><p>Aucune information publique disponible dans cette rubrique.</p></article>
+                    <article data-alert-category="communications_officielles"><h3>Communications officielles</h3><p>Aucune information publique disponible dans cette rubrique.</p></article>
+                </div>
+            </section>
+
+            <section class="signal-history" aria-labelledby="alert-history-title">
+                <div class="signal-section-heading">
+                    <span class="signal-section-mark" aria-hidden="true"></span>
+                    <h2 id="alert-history-title">HISTORIQUE DES MISES À JOUR</h2>
+                </div>
+                <ol id="alert-history-list"><li class="signal-empty">Aucune mise à jour n'a été publiée.</li></ol>
+            </section>
+        </section>
+
         <section class="hero" aria-roledescription="carrousel" aria-label="Galerie de la mission">
             <div class="carrousel" data-carrousel>
                 <div class="carrousel-piste">
